@@ -256,7 +256,7 @@
     }).join("");
     var promo = P.promo ? '<div class="promo-box">' + chk("<b>" + esc(P.promo.label) + "</b>", 'data-b="project.promo"', p.promo && promoLive(), esc(P.promo.detail)) + '<p class="promo-eff" id="promo-eff"></p>' + (promoLive() ? "" : '<p class="hint">This promo ended ' + esc(D.fmtDate(P.promo.endsISO)) + '.</p>') + '</div>' : "";
     $("#step3").innerHTML =
-      '<h2>Options</h2><p class="hint">Present Best first, then Better. Tap a column to select it for the proposal.</p>' +
+      '<h2>Options</h2><p class="hint">Three options are priced side by side. Tap a column to choose the one that goes on the proposal.</p>' +
       '<div class="opts" id="opts" role="radiogroup" aria-label="Choose the option for the proposal"></div>' + promo +
       '<h3>Add-ons</h3><div class="addons">' + addons + '</div>' +
       '<div class="grid">' + field("Courtesy discount ($)", 'data-b="project.courtesy"', p.courtesy, { hint: "off every option" }) + '</div>' +

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Estimator and proposal builder | Painter Hotline</title>
-<meta name="description" content="Internal field estimating and proposal tool for the sales team.">
+<title>Field Estimator and Proposal Builder | Painter Hotline</title>
+<meta name="description" content="Painter Hotline's on-site estimating tool: build room-by-room painting estimates, compare three options and collect a signature. Works offline.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://painterhotline.com/estimator/">
 <meta name="theme-color" content="#ffffff">
@@ -16,6 +16,7 @@
 <style>:root{--brand:#07336f;--brand-ink:#0a4fae;--accent:#ef6c12;--accent-ink:#a8480a;--paper:#f4f7fb;--brand-wash:#eef4fd;--accent-wash:#fff3ea;--brand-soft:#b9cdea;--ink:#14202e;--muted:#56616f;--line:#d9dfe7;--focus:#f2b705;--focus-soft:rgba(242,183,5,.35);--fd:'Space Grotesk',Georgia,serif;--fu:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S47CNPYMEL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S47CNPYMEL');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Painter Hotline Field Estimator","url":"https://painterhotline.com/estimator/","description":"A browser-based tool our estimators use on site to price interior rooms, cabinets and exterior areas, compare Good, Better and Best options, and collect a signed proposal. Drafts are stored on the device and it keeps working offline.","applicationCategory":"BusinessApplication","operatingSystem":"Any device with a modern web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en-US","publisher":{"@type":"Organization","name":"Painter Hotline","url":"https://painterhotline.com/","telephone":"+17202085645"}}</script>
 </head>
 <body data-h1="Y2xpZW50cy5leWV0b2FkLmNvbS9sZWFkL3NlbmQucGhwIw==" data-h2="" data-u1="aW4=" data-u2="Zm8=" data-d1="ZXlldG9hZA==" data-d2="LmNvbQ==">
 <a class="skip" href="#app">Skip to the estimator</a>
@@ -26,7 +27,7 @@
 <button type="button" data-go="1" aria-current="step">1 Customer<span>home + job</span></button><button type="button" data-go="2">2 Areas<span>rooms, exterior</span></button><button type="button" data-go="3">3 Options<span>good/better/best</span></button><button type="button" data-go="4">4 Sign<span>proposal</span></button>
 </div></nav>
 <main id="app" aria-busy="true"><div class="wrap">
-<h1 class="sr">Estimator and proposal builder</h1>
+<h1 class="sr">Field estimator and proposal builder</h1><p class="intro" style="max-width:62ch;margin:6px 0 18px;color:var(--muted)">Build a painting estimate while you walk the job. Add rooms, cabinets and exterior areas, then compare the Good, Better and Best options and collect a signature on a written proposal. Drafts save on this device and the tool keeps working without a connection.</p>
 <section class="step" id="step1" aria-label="Customer and home"></section>
 <section class="step" id="step2" aria-label="Areas" hidden><h2>Rooms, cabinets and exterior</h2><div id="areas"></div>
 <div class="add-row"><div class="fld"><label for="preset-room">Interior room</label><select id="preset-room"></select></div><button type="button" class="btn btn-main" data-add="room">+ Add room</button></div>
@@ -36,39 +37,7 @@
 </section>
 <section class="step" id="step3" aria-label="Options" hidden></section>
 <section class="step" id="step4" aria-label="Proposal and signature" hidden></section>
-<details class="playbook" id="playbook"><summary>Sales playbook (internal, never shown to the customer)</summary>
-  <p class="hint">Open this on your phone while you walk the property. The sequence matters more than the words.</p>
-  <ol>
-    <li><div><h3>Build the picture before the price</h3><p>Walk every elevation or room with them. Point at what you see and name it out loud: the chalking on the south wall, the open caulk at the sills, the bare wood under the peel. People buy preparation once they can see why it is needed.</p></div></li>
-    <li><div><h3>Pre-trial close</h3><p>"We're slower than we'd like this time of year. If I can put together an incredible price today and get all of this done the way you want it, are you open to moving forward today if we come to an agreement?" Then stop talking and listen to the answer. A soft yes here is permission to present real numbers. A no tells you what still needs solving.</p></div></li>
-    <li><div><h3>Anchor with the options</h3><p>Show all three options side by side and walk them from Best down: "This is everything we can do, this is what most people choose, and this is the solid repaint." Let them pick. Never invent a competitor's quote; the three columns are the anchor.</p></div></li>
-    <li><div><h3>Name the price once, then be quiet</h3><p>"I can do all of this for $X." Say it, then stop. The silence belongs to them. Whoever speaks first usually concedes something.</p></div></li>
-    <li><div><h3>Option close instead of yes or no</h3><p>"I can get you on the schedule Wednesday or Thursday. Which works better?" A choice between two yeses beats a question that invites no.</p></div></li>
-    <li><div><h3>Ask for the authorization plainly</h3><p>"I just need a quick authorization and the deposit to hold those dates." Hand them the phone or tablet with the signature pad open. No ceremony, no apology.</p></div></li>
-    <li><div><h3>Final trial close</h3><p>"If I can do all this at the quality you want and it fits your budget, are you ready to move forward today?" If the answer is anything but yes, the next question is simply: "What would need to be different?"</p></div></li>
-  </ol>
-  <h3>Objections, handled without arguing</h3>
-  <div class="tblw"><table>
-    <thead><tr><th scope="col">What they say</th><th scope="col">What it usually means</th><th scope="col">What to say</th></tr></thead>
-    <tbody>
-      <tr><td>"That's more than I expected."</td><td>No frame of reference, or a real budget ceiling</td><td>"Fair. Is it the total, or the timing of the total? Because we can phase this by elevation and do the sun-facing walls now."</td></tr>
-      <tr><td>"I need to think about it."</td><td>Something specific is unresolved</td><td>"Of course. Which part: price, timing, the crew, or whether this is the right scope? I'd rather answer it now than have you guess later."</td></tr>
-      <tr><td>"I have to talk to my spouse."</td><td>Legitimate, or a soft exit</td><td>"Makes sense. What do you think they'll ask about first? Let's get that answered so you're not relaying it secondhand."</td></tr>
-      <tr><td>"I'm getting other bids."</td><td>They want a benchmark</td><td>"Smart. Compare the prep line, the product line, coat counts and the warranty. If another bid is lower, it is almost always one of those four, and I'll show you where."</td></tr>
-      <tr><td>"Can you do better on price?"</td><td>Testing, or genuinely short</td><td>"The discount is already in this number. What I can move is scope or schedule. Which matters more to you?"</td></tr>
-      <tr><td>"The last painter ruined it."</td><td>Trust, not money</td><td>"That's most of what we fix. Let me show you exactly why it failed, and what we do differently right here on your wall."</td></tr>
-      <tr><td>"Just email it to me."</td><td>Avoiding the close politely</td><td>"Already doing that. Before I go, what's the one thing that would make this an easy yes?"</td></tr>
-    </tbody>
-  </table></div>
-  <h3>Rules of the road</h3>
-  <ul>
-    <li><strong>No invented urgency.</strong> No fake countdowns, no "one spot left." The winter booking offer is real and ends December 31, 2026, which is all the urgency you need. Say it plainly: 25% off labor, paint and materials not included.</li>
-    <li><strong>No competitor names.</strong> Anchoring uses our own Good, Better and Best options, never a story about another company.</li>
-    <li><strong>No guarantees we cannot keep.</strong> Warranty terms as written, nothing more.</li>
-    <li><strong>Write down what you promise.</strong> If you say it on the driveway, it belongs in the notes field of that elevation.</li>
-    <li><strong>Leave on good terms either way.</strong> A no today is a call next spring if you handle it well.</li>
-  </ul>
-</details>
+
 </div></main>
 <div class="bar" role="region" aria-label="Running total"><div class="wrap"><div class="bar-t" aria-live="polite"><small><span id="bar-tier">Better</span> option<span id="bar-mgr" class="bar-mgr"></span></small><b id="bar-total">$0</b><s id="bar-was" hidden></s></div><button type="button" class="btn btn-main" id="bar-next">Next</button></div></div>
 <dialog id="pin-dlg" aria-labelledby="pin-h"><form id="pin-form"><h2 id="pin-h">Manager view</h2><p class="hint">Shows cost, gross margin and floor price for each option.</p><div class="fld"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"></div><p class="msg warn" id="pin-msg"></p><div class="row"><button class="btn btn-main" type="submit">Unlock</button><button class="btn btn-line" type="button" data-close>Cancel</button></div></form></dialog>
