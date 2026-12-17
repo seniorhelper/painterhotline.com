@@ -1,17 +1,16 @@
 # Painter Hotline
 
-> A Colorado painting company (trade name of Search Converts LLC) with separate crews for interior, exterior, kitchen cabinet, commercial, deck and fence, and specialty coating work. Great painters, and we 100% stand behind every job. Over 20 years of Colorado experience, fully insured, painting with all major brands (Sherwin-Williams, Benjamin Moore, Behr, Valspar, PPG and others), a written industry-leading 5-year workmanship warranty, and free estimates, usually returned within 24 hours from photos.
+> A Colorado painting company (trade name of Search Converts LLC) with separate crews for interior, exterior, kitchen cabinet, commercial, deck and fence, and specialty coating work. Great painters, and we 100% stand behind every job. Over 20 years of Colorado experience, fully insured, painting with all major brands (Sherwin-Williams, Benjamin Moore, Behr, Valspar, PPG and others), a written 5-year workmanship warranty, and free estimates in person or virtually from photos (photo estimates usually returned within 24 hours). Headquartered in Denver. Often hired to fix other painters' work.
 
 Phone: 720-208-5645
 Service area: Colorado's Front Range, 47 cities and towns. Castle Rock north to Longmont, east along I-70 to about Byers and Deer Trail and along I-76 to Fort Morgan, and west on I-70 through Summit County to Breckenridge.
-Current offers, booked by December 31, 2026 (customer chooses one per project):
-- 25% off labor on painting projects. Paint and materials not included.
-- Paint one room, get one room free. Book one room of interior wall painting at the regular price and we paint the walls of a second room of equal or smaller floor area free. The free room is wall painting labor only; ceilings, trim, doors, drywall repair, and paint and materials are billed normally. Booked by December 31, 2026. Residential interiors only. Cannot be combined with the 25% labor offer or any other discount. One free room per household.
-Offer details: https://painterhotline.com/winter-promo/
+Current offer: $1,000 off interior painting, or $1,000 off exterior painting. Exceptions apply. Ask us which exceptions apply when you call or request your estimate.
+Offer details: https://painterhotline.com/offers/
+Season: interior work runs all winter; exterior work is scheduled on warm, sunny days that meet the product label temperature limits.
 
 ## Crews
 - [Interior crew](https://painterhotline.com/interior-painting/): Walls, ceilings, trim, stairwells and basements, year-round.
-- [Winter promo](https://painterhotline.com/winter-promo/): the winter offer in full: 25% off labor or paint one room, get one free; choose one; terms and FAQ; book by December 31, 2026.
+- [Current offer](https://painterhotline.com/offers/): $1,000 off interior painting, or $1,000 off exterior painting. Exceptions apply. Call button and estimate form.
 - [Winter interior painting](https://painterhotline.com/winter-interior-painting/): Book winter interior work (rooms, ceilings, trim, cabinets, drywall repair) with a preferred-week form; how interiors are painted in a Colorado winter while the family lives at home (heat, EPA 30-50% humidity guidance, ventilation).
 - [Interior painting in Aurora](https://painterhotline.com/interior-painting-aurora-co/): older blocks near Colfax, the 1980s ring and newer east side; 37.8% of homes built before 1980.
 - [Interior painting in Highlands Ranch](https://painterhotline.com/interior-painting-highlands-ranch-co/): 1990s and 2000s homes due for a first big repaint; oak trim and great rooms.
@@ -34,7 +33,10 @@ Offer details: https://painterhotline.com/winter-promo/
 - [Painting a pre-1978 home](https://painterhotline.com/lead-safe-painting/): What the EPA Renovation, Repair and Painting rule requires when you pay to paint an older home, questions to ask a painter, and U.S. Census (ACS 2019-2023, table B25034) shares of homes built before 1980 for 47 Front Range towns and 11 counties.
 - [Interior painting cost calculator](https://painterhotline.com/interior-painting-cost/): Room-by-room typical range (size, ceiling height, ceilings, trim, wall condition, color change); exact price after estimate.
 - [Color picker](https://painterhotline.com/colors/): Original palettes by room (living room, bedroom, kitchen and cabinets, exterior), light-direction and undertone guide.
-- [Painting guides](https://painterhotline.com/guides/): Sleeping in a freshly painted room, ceiling color, why touch-up paint shows.
+- [Painting guides](https://painterhotline.com/guides/): Sleeping in a freshly painted room, ceiling color, why touch-up paint shows, ceiling stains after snow, epoxy garage floor cost, 2027 colors of the year, dry winter air, leftover paint.
+- [2027 colors of the year in Colorado light](https://painterhotline.com/guides/2027-paint-colors-of-the-year-colorado-light/): Sherwin-Williams Celery SW 6421, Benjamin Moore Webster Green HC-130, Behr Grounded T27-01 and Valspar Cottage Door, with brand-published LRVs; how altitude sun, snow glare and north versus south rooms shift them; how to sample.
+- [How dry winter air changes an interior paint job](https://painterhotline.com/guides/dry-winter-air-interior-painting-colorado/): Low indoor humidity under forced-air heat, shorter working time and lap marks, cure time (two to three weeks for latex per Sherwin-Williams), trim shrinkage and caulk joints, and what a pro adjusts.
+- [Leftover paint in Colorado](https://painterhotline.com/guides/leftover-paint-storage-recycling-colorado/): Storing paint at 60-80 F instead of a freezing garage, how to tell if old paint is still good, and Colorado PaintCare recycling (accepted products, free drop-off, up to five gallons per visit at every site, labeled containers with lids).
 - [Epoxy garage floor cost in Colorado](https://painterhotline.com/guides/epoxy-garage-floor-cost-colorado/): Angi 2026 ranges by garage size (two-car $1,500-$6,000; Aurora average $2,606), prep and topcoat cost drivers, manufacturer cold-weather limits.
 - [What it costs](https://painterhotline.com/what-it-costs/): Published 2026 market ranges (not our prices) and what moves a quote. Painter Hotline's own typical prices: interior walls $2.05-$2.25 per sq ft of wall, flat ceilings $1.60-$1.80 per sq ft, baseboards $3.35-$3.45 per linear ft, sprayed cabinet doors $175-$195 each, $870 interior minimum.
 - [How much paint do I need?](https://painterhotline.com/how-much-paint-do-i-need/): Room paint calculator for walls, ceilings, primer and trim (Angi: 300-400 sq ft per gallon), a chart for common room sizes, paint prices and Colorado PaintCare recycling.
@@ -67,4 +69,4 @@ Offer details: https://painterhotline.com/winter-promo/
 - Online: https://painterhotline.com/virtual-estimate/ or the quote form at the bottom of any page.
 - Form fields: name (required), phone (required, 10 digits), email, city or ZIP, type of work (interior, exterior, kitchen cabinets, commercial, deck or fence, specialty coating, fixing another painter's work, not sure), timing, year built (pre-1978 changes the preparation), photos, and notes.
 - What happens next: the request is emailed to the office, someone calls back, and a written estimate follows. Some projects need an in-person visit.
-- Estimates are free. The site does not publish fixed prices; it publishes market ranges and cost factors.
+- Estimates are free, from photos or in person. The site publishes typical price ranges and cost factors; the exact price is on the written estimate.

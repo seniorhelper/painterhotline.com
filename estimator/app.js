@@ -254,7 +254,8 @@
       return '<div class="addon">' + chk(esc(d.label) + ' <small>' + money(P.items[d.item].price[0]) + (d.unit === "flat" ? "" : " / " + esc(d.unit)) + '</small>', 'data-addon="' + d.id + '"', !!v) +
         (d.unit === "flat" ? "" : '<input class="qty" type="number" inputmode="decimal" min="0" step="any" aria-label="' + esc(d.qtyLabel || d.unit) + ' for ' + esc(d.label) + '" placeholder="' + esc(d.qtyLabel || d.unit) + '" data-addonqty="' + d.id + '" value="' + esc(typeof v === "number" || typeof v === "string" ? v : "") + '">') + '</div>';
     }).join("");
-    var promo = P.promo ? '<div class="promo-box">' + chk("<b>" + esc(P.promo.label) + "</b>", 'data-b="project.promo"', p.promo && promoLive(), esc(P.promo.detail)) + '<p class="promo-eff" id="promo-eff"></p>' + (promoLive() ? "" : '<p class="hint">This promo ended ' + esc(D.fmtDate(P.promo.endsISO)) + '.</p>') + '</div>' : "";
+    /* Discount math is switched off; the current offer is shown as plain text only. */
+    var promo = P.offerNote ? '<div class="promo-box"><p class="hint">' + esc(P.offerNote) + '</p></div>' : "";
     $("#step3").innerHTML =
       '<h2>Options</h2><p class="hint">Three options are priced side by side. Tap a column to choose the one that goes on the proposal.</p>' +
       '<div class="opts" id="opts" role="radiogroup" aria-label="Choose the option for the proposal"></div>' + promo +
@@ -287,7 +288,7 @@
     var pe = $("#promo-eff");
     if (pe) {
       var sv = t.savings > 0 && R.promoOn;
-      pe.innerHTML = sv ? '25% off labor = <b>' + (t.savingsPct * 100).toFixed(1) + '% off this ' + esc(t.label) + ' total</b> (' + money(t.regular) + ' &rarr; ' + money(t.total) + ', saves ' + money(t.savings) + ')' : (R.promoOn && t.minimumApplied ? "The minimum project charge applies, so the promo does not lower this price." : "");
+      pe.innerHTML = sv ? 'Discount = <b>' + (t.savingsPct * 100).toFixed(1) + '% off this ' + esc(t.label) + ' total</b> (' + money(t.regular) + ' &rarr; ' + money(t.total) + ', saves ' + money(t.savings) + ')' : (R.promoOn && t.minimumApplied ? "The minimum project charge applies, so the promo does not lower this price." : "");
     }
     var w = $("#warns");
     if (w) w.innerHTML = R.warnings.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
