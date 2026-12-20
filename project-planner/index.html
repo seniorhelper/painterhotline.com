@@ -1,0 +1,481 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=3"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"><title>Paint Project Planner: Free Scope Notepad | Painter Hotline</title><meta name="description" content="Free paint project planner. List rooms, surfaces, repairs, colors and timing on one notepad, then print it or send it so every quote prices the same job."><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="https://painterhotline.com/project-planner/"><meta name="theme-color" content="#14161d"><meta property="og:type" content="article"><meta property="og:url" content="https://painterhotline.com/project-planner/"><meta property="og:title" content="Paint project planner: write the scope before you get quotes"><meta property="og:description" content="Free paint project planner. List rooms, surfaces, repairs, colors and timing on one notepad, then print it or send it so every quote prices the same job."><meta property="og:image" content="https://painterhotline.com/images/ph-crew-exterior-work.jpg"><meta property="og:site_name" content="Painter Hotline"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Paint project planner: write the scope before you get quotes"><meta name="twitter:description" content="Free paint project planner. List rooms, surfaces, repairs, colors and timing on one notepad, then print it or send it so every quote prices the same job."><meta name="twitter:image" content="https://painterhotline.com/images/ph-crew-exterior-work.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{
+ --ink:#14161d;--ink-2:#1e212b;--char:#2b3040;--slate:#4a5161;--grey:#6d7587;
+ --flame:#ff5a1f;--flame-d:#c33a09;--flame-l:#ffb48f;
+ --sky:#1f6feb;--mint:#17b890;--sun:#ffc244;
+ --paper:#fdfcfa;--chalk:#f4f1ec;--line:#e3dfd8;--white:#fff;
+ --fd:'Syne',system-ui,sans-serif;--fb:'Instrument Sans',system-ui,-apple-system,sans-serif;
+ --max:1300px;--rad:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--fb);font-size:1.05rem;line-height:1.7;color:var(--slate);background:var(--paper);overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--fd);color:var(--ink);line-height:1.05;font-weight:800;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,6vw,4.6rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.9rem)}
+h3{font-size:1.3rem;font-weight:700;letter-spacing:-.015em}
+p{margin-bottom:1.05rem}
+a{color:var(--flame-d);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+strong{color:var(--ink);font-weight:600}
+.hero strong,.s.dark strong,.ask strong,.rail strong,.ft strong,.bar strong{color:#fff}
+.w{max-width:var(--max);margin:0 auto;padding:0 26px;min-width:0}
+.narrow{max-width:min(76ch,100%);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:10px;top:10px;z-index:999;background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px}
+
+/* ---------- paint effects ---------- */
+/* brush-stroke highlight behind a word */
+.stroke{position:relative;display:inline-block;color:#fff;padding:0 .18em}
+.stroke::before{content:"";position:absolute;inset:-.06em -.1em;background:var(--flame-d);
+ border-radius:4px 10px 6px 12px/10px 5px 12px 6px;transform:rotate(-1.1deg) scaleX(0);transform-origin:left center;z-index:-1;
+ animation:sweep .8s cubic-bezier(.2,.8,.3,1) .25s forwards}
+@keyframes sweep{to{transform:rotate(-1.1deg) scaleX(1)}}
+/* drip divider */
+.drip{position:relative;height:28px;background:var(--ink)}
+.drip::after{content:"";position:absolute;top:100%;left:0;right:0;height:26px;
+ background:radial-gradient(circle at 10px -4px,var(--ink) 11px,transparent 12px),
+            radial-gradient(circle at 56px -9px,var(--ink) 15px,transparent 16px),
+            radial-gradient(circle at 112px -6px,var(--ink) 9px,transparent 10px),
+            radial-gradient(circle at 170px -12px,var(--ink) 13px,transparent 14px);
+ background-size:210px 26px;background-repeat:repeat-x}
+/* roller wipe reveal */
+.wipe{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.65,0,.35,1)}
+.wipe.on{clip-path:inset(0 0 0 0)}
+/* rise in */
+.rise{opacity:0;transform:translateY(26px);transition:opacity .66s cubic-bezier(.2,.75,.3,1),transform .66s cubic-bezier(.2,.75,.3,1)}
+.rise.on{opacity:1;transform:none}
+.d1{transition-delay:.09s}.d2{transition-delay:.18s}.d3{transition-delay:.27s}.d4{transition-delay:.36s}
+/* splatter dots */
+.splat{position:absolute;border-radius:50%;opacity:.14;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+ .rise,.wipe{opacity:1;transform:none;clip-path:none;transition:none}
+ .stroke::before{animation:none;transform:rotate(-1.1deg) scaleX(1)}
+ *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* ---------- header ---------- */
+.bar{background:var(--ink);color:#cfd4df;font-size:.86rem}
+.bar .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+.bar b{color:var(--sun)}
+.hd{position:sticky;top:0;z-index:90;background:rgba(253,252,250,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.hd-in{max-width:var(--max);margin:0 auto;padding:12px 26px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.logo img{width:50px;height:50px;object-fit:contain}
+.logo b{display:block;font:800 1.2rem var(--fd);color:var(--ink);letter-spacing:-.03em;line-height:1}
+.logo i{display:block;font-style:normal;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--flame-d);font-weight:700;margin-top:3px}
+.nv{display:flex;gap:3px;margin-left:auto;align-items:center}
+.nv>a,.mg>button{font:600 .93rem var(--fb);color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none;padding:10px 13px;border-radius:9px}
+.nv>a:hover,.mg>button:hover{background:var(--chalk);color:var(--flame-d)}
+.nv>a[aria-current]{background:var(--chalk);color:var(--flame-d)}
+.mg{position:relative}
+.mg-p{position:absolute;top:46px;left:0;min-width:290px;background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 22px 50px rgba(20,22,29,.16);padding:9px;display:none;z-index:95}
+.mg[data-o] .mg-p{display:block}
+.mg-p a{display:block;padding:11px 13px;border-radius:9px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
+.mg-p a:hover{background:var(--chalk);color:var(--flame-d)}
+.mg-p .hint{display:block;font-size:.8rem;color:var(--grey);font-weight:400;margin-top:1px}
+.callbtn{display:inline-flex;align-items:center;gap:9px;background:var(--flame-d);color:#fff;padding:11px 20px;border-radius:999px;text-decoration:none;font:700 .98rem var(--fb);white-space:nowrap}
+.callbtn:hover{background:#9c2d06;color:#fff}
+.bg{display:none;background:none;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;margin-left:auto}
+.bg i{display:block;width:21px;height:2px;background:var(--ink);margin:4.5px 0}
+.dr{display:none;border-top:1px solid var(--line);background:#fff;padding:10px 26px 22px;max-height:76vh;overflow-y:auto}
+.dr.on{display:block}
+.dr a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700}
+.dr a.s{padding-left:15px;font-weight:500;color:var(--slate);font-size:.95rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--ink);color:#d8dce6;overflow:hidden}
+.hero-in{position:relative;z-index:3;max-width:var(--max);margin:0 auto;padding:84px 26px 92px;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+.hero h1{color:#fff}
+.hero p.sub{font-size:1.16rem;color:#aeb6c6;max-width:52ch;margin:20px 0 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:700 .78rem var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--sun);margin-bottom:20px}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--flame);border-radius:2px}
+.hero-art{position:relative;min-height:400px}
+.hero-art img{width:100%;height:420px;object-fit:cover;border-radius:var(--rad);position:relative;z-index:2}
+.hero-art::after{content:"";position:absolute;right:-18px;bottom:-18px;width:150px;height:150px;background:var(--flame);border-radius:var(--rad);z-index:1}
+.acts{display:flex;gap:13px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:700 1.02rem var(--fb);padding:15px 27px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.b:active{transform:translateY(1px)}
+.b-f{background:var(--flame-d);color:#fff;border-color:var(--flame-d)}
+.b-f:hover{background:#9c2d06;color:#fff}
+.b-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.b-w:hover{background:#fff;color:var(--ink)}
+.b-i{background:var(--ink);color:#fff;border-color:var(--ink)}
+.b-i:hover{background:var(--char);color:#fff}
+.b-o{background:#fff;color:var(--ink);border-color:var(--ink)}
+.b-o:hover{background:var(--chalk)}
+.hero-strip{position:relative;z-index:3;border-top:1px solid rgba(255,255,255,.12)}
+.hero-strip .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.hero-strip div{padding:22px 18px;border-right:1px solid rgba(255,255,255,.12)}
+.hero-strip div:last-child{border-right:0}
+.hero-strip b{display:block;font:800 1.5rem var(--fd);color:#fff;line-height:1}
+.hero-strip span{display:block;font-size:.88rem;color:#9aa3b4;margin-top:5px}
+
+/* ---------- sections ---------- */
+.s{padding:76px 0;position:relative}
+.s.chalk{background:var(--chalk)}
+.s.dark{background:var(--ink);color:#c3c9d6}
+.s.dark h2,.s.dark h3{color:#fff}
+.s.dark a:not(.b):not(.pill):not(.crew),.ask a:not(.b),.hero a:not(.b),.rail a:not(.b){color:var(--sun)}
+.s.dark a:not(.b):hover,.ask a:not(.b):hover,.hero a:not(.b):hover,.rail a:not(.b):hover{color:#fff}
+.b-f,.b-f:hover,.b-i,.b-i:hover{color:#fff}
+.s.dark .kick,.ask .kick,.hero .kick{color:var(--sun)}
+.kick{display:block;font:700 .77rem var(--fb);letter-spacing:.19em;text-transform:uppercase;color:var(--flame-d);margin-bottom:12px}
+.lede{font-size:1.14rem;max-width:62ch;margin-top:14px}
+
+/* answer box */
+.ab{background:#fff;border:1px solid var(--line);border-left:6px solid var(--flame);border-radius:0 var(--rad) var(--rad) 0;padding:24px 28px;box-shadow:0 10px 30px rgba(20,22,29,.05)}
+.ab p{margin:0;font-size:1.06rem;color:var(--ink)}
+.s.chalk .ab{background:var(--paper)}
+
+/* crew cards */
+.crews{display:grid;grid-template-columns:repeat(auto-fit,minmax(282px,1fr));gap:20px}
+.crew{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:28px;text-decoration:none;color:inherit;overflow:hidden;transition:transform .22s,box-shadow .22s}
+.crew::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,var(--flame));transition:width .28s}
+.crew:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(20,22,29,.13)}
+.crew:hover::before{width:100%;opacity:.07}
+.crew .tag{display:inline-block;font:700 .72rem var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--flame-d));margin-bottom:9px}
+.crew h3{margin-bottom:8px}
+.crew p{font-size:.97rem;margin:0;color:var(--slate)}
+.crew .go{display:inline-block;margin-top:14px;font:700 .9rem var(--fb);color:var(--ink)}
+.crew:hover .go{color:var(--c,var(--flame-d))}
+
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:50px;align-items:start}
+.copy h2{margin:34px 0 13px}
+.copy h2:first-child{margin-top:0}
+.copy h3{margin:26px 0 9px}
+.copy ul,.copy ol{margin:0 0 17px 22px}
+.copy li{margin-bottom:8px}
+.copy>ul>li::marker{color:var(--flame)}
+.rail{position:sticky;top:106px;background:var(--ink);color:#c3c9d6;border-radius:var(--rad);padding:26px}
+.rail h3{color:#fff;margin-bottom:10px}
+.rail p{font-size:.95rem}
+.rail .b{width:100%;margin-top:10px}
+
+/* table */
+.tw{overflow-x:auto;max-width:100%;min-width:0;margin:22px 0;border:1px solid var(--line);border-radius:var(--rad);background:#fff}
+.tw table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:540px}
+.tw caption{text-align:left;padding:13px 16px;font-size:.87rem;color:var(--grey);background:var(--chalk);border-bottom:1px solid var(--line)}
+.tw th{background:var(--ink);color:#fff;text-align:left;font:700 .78rem var(--fb);letter-spacing:.1em;text-transform:uppercase;padding:13px 16px}
+.tw td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--slate)}
+.s.dark .tw,.s.dark .tw td,.s.dark .tw caption{color:var(--slate)}
+.s.dark .tw td strong{color:var(--ink)}
+.tw tr:last-child td{border-bottom:0}
+.tw tbody tr:nth-child(even){background:#fbfaf7}
+
+/* faq */
+.fq details{background:#fff;border:1px solid var(--line);border-radius:var(--rad);margin-bottom:11px;overflow:hidden}
+.fq details[open]{border-color:var(--flame-l);box-shadow:0 10px 28px rgba(20,22,29,.07)}
+.fq summary{cursor:pointer;list-style:none;padding:19px 56px 19px 22px;font:700 1.06rem var(--fd);color:var(--ink);position:relative;letter-spacing:-.01em}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"";position:absolute;right:22px;top:50%;width:12px;height:12px;margin-top:-7px;border-right:2.5px solid var(--flame-d);border-bottom:2.5px solid var(--flame-d);transform:rotate(45deg);transition:transform .24s}
+.fq details[open] summary::after{transform:rotate(-135deg)}
+.fq .a{padding:0 22px 20px}
+.fq .a p:last-child{margin-bottom:0}
+
+/* forms */
+.ask{background:var(--ink);color:#c3c9d6;padding:72px 0}
+.ask h2{color:#fff}
+.ask-g{display:grid;grid-template-columns:.86fr 1.14fr;gap:46px;align-items:start}
+.card-f{background:#fff;border-radius:var(--rad);padding:28px;min-width:0}
+.rows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1;min-width:0}
+.f label{font:600 .85rem var(--fb);color:var(--ink)}
+.f input,.f select,.f textarea{border:1.5px solid var(--line);border-radius:10px;padding:12px;font:1rem var(--fb);color:var(--ink);background:#fff;min-width:0;max-width:100%}
+.f input[type=file]{font-size:.9rem;padding:10px;width:100%;min-width:0}
+.f textarea{min-height:108px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--flame);box-shadow:0 0 0 3px rgba(255,90,31,.16)}
+.pot{position:absolute;left:-9999px;top:-9999px;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none}
+.fine{font-size:.87rem;color:#95a0b3;margin-top:11px}
+.note{display:none;margin-top:13px;padding:13px 15px;border-radius:10px;font-weight:600}
+.note.ok{display:block;background:#e7f7ef;color:#126b45}
+.note.no{display:block;background:#fdeceb;color:#a32b1f}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:8px 15px;border-radius:999px;font-size:.88rem;color:#dbe0ea}
+
+/* footer */
+.ft{background:var(--ink-2);color:#9aa3b4;padding:58px 0 0;font-size:.95rem}
+.ft a{color:#dde2ea;text-decoration:none}
+.ft a:hover{color:var(--sun)}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px;padding-bottom:34px;border-bottom:1px solid #333848}
+.ft h3{color:#fff;font:700 .78rem var(--fb);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px}
+.ft ul{list-style:none}
+.ft li{margin-bottom:9px}
+.fe{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0;font-size:.87rem;color:#79out}
+.fe{color:#8f98a9}
+.heart-row{text-align:center;padding:16px 0 28px;font-size:.93rem;color:#9aa3b4}
+.heart-row a{text-decoration:underline}.tw tbody th{background:transparent;color:var(--ink);text-transform:none;letter-spacing:0;font:600 .95rem var(--fb)}.tw caption{color:var(--slate)}.heart{display:inline-block;color:#ff4d4d;font-size:1.2rem;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}48%{transform:scale(1.22)}}
+.map{border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;height:330px}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 17px;font:600 .92rem var(--fb);text-decoration:none;color:var(--ink);transition:.18s}
+.pill:hover{border-color:var(--flame);background:var(--flame);color:#fff}
+.bc{font-size:.85rem;color:var(--grey);padding:16px 0 0}
+.bc a{color:var(--grey)}
+.dock{position:fixed;left:0;right:0;bottom:0;display:none;z-index:88;background:var(--ink);border-top:3px solid var(--flame)}
+.dock a{flex:1;text-align:center;padding:15px 8px;color:#fff;text-decoration:none;font:700 .95rem var(--fb)}
+.dock a.hot{background:var(--flame-d)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:24px}
+.gal img{width:100%;height:220px;object-fit:cover;border-radius:var(--rad)}
+@media (max-width:1080px){
+ .nv{display:none}.bg{display:block}.callbtn{display:none}
+ .hero-in{grid-template-columns:minmax(0,1fr);gap:34px;padding:58px 26px 64px}
+ .hero-art img{height:300px}
+ .hero-strip .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .hero-strip div{border-bottom:1px solid rgba(255,255,255,.12)}
+ .split{grid-template-columns:minmax(0,1fr);gap:34px}.rail{position:static}
+ .ask-g{grid-template-columns:minmax(0,1fr);gap:28px}
+ .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:620px){
+ .hero-strip .w{grid-template-columns:minmax(0,1fr)}
+ .rows{grid-template-columns:minmax(0,1fr)}
+ .dock{display:flex}body{padding-bottom:58px}
+ .fg{grid-template-columns:minmax(0,1fr)}
+ .logo b{font-size:1.04rem}.logo img{width:42px;height:42px}
+ .s{padding:52px 0}
+ .hero-art::after{display:none}
+}
+
+.hero-simple .hero-in{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.snap{background:var(--ink-2);border:1px solid rgba(255,255,255,.14);border-radius:var(--rad);padding:24px 24px 18px;color:#c3c9d6}
+.snap h2{font:700 .78rem var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--sun);margin-bottom:14px}
+.snap dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;margin:0}
+.snap{max-width:440px}.snap dt{font-size:.95rem;color:#c3c9d6}.snap dd{font:700 1.15rem var(--fb);color:#fff;text-align:left;margin:0}
+.snap p{font-size:.84rem;color:#aeb6c6;margin:14px 0 0}
+.fig{margin:26px 0;background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:20px 20px 16px;max-width:760px}
+.fig svg{display:block;width:100%;height:auto;max-width:680px}
+.fig figcaption{font:700 1.02rem var(--fd);color:var(--ink);margin-bottom:12px;letter-spacing:-.01em}
+.fig .src{font-size:.86rem;color:var(--slate);margin:12px 0 0}
+.fig details{margin-top:10px}.fig summary{cursor:pointer;font-weight:600;color:var(--flame-d);font-size:.95rem;padding:6px 0}
+.fig .tw{margin:10px 0 0}.fig .tw table{min-width:0}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--slate);margin:4px 0 8px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.notes article{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px}
+.notes h3{margin-bottom:8px;font-size:1.12rem}.notes p{margin:0;font-size:.98rem}
+.s.chalk .notes article{background:var(--paper)}
+.facts{width:100%;border-collapse:collapse;font-size:.97rem}
+.facts th{text-align:left;font-weight:600;color:var(--ink);padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;width:34%}
+.facts td{padding:11px 0;border-bottom:1px solid var(--line);color:var(--slate)}
+.hand{background:var(--ink);color:#d8dce6;border-radius:var(--rad);padding:28px;margin-top:22px}
+.hand h2{color:#fff}.hand p{color:#c3c9d6}.hand a.b{margin-top:6px}
+.calc{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:24px;margin:22px 0}
+.calc .rows{margin-bottom:6px}.calc output{display:block;font:800 clamp(1.7rem,4vw,2.4rem) var(--fd);color:var(--ink);margin:14px 0 4px}
+.calc .f input,.calc .f select{border:1.5px solid var(--line);border-radius:10px;padding:12px;font:1rem var(--fb);color:var(--ink);background:#fff}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:1080px){.hero-simple .hero-in{grid-template-columns:minmax(0,1fr)}}
+
+/* project planner */
+.pp-wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:34px;align-items:start}
+.pp-step{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px 22px 18px;margin-bottom:16px}
+.pp-step h3{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pp-step h3 i{font:800 .9rem var(--fd);font-style:normal;background:var(--flame-d);color:#fff;width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}.pp-row>div{min-width:0}
+.pp-step label{display:block;margin-bottom:5px;font:600 .85rem var(--fb);color:var(--ink)}
+.pp-step select,.pp-step input[type=text],.pp-step input:not([type]),.pp-step textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:1rem var(--fb);color:var(--ink);background:#fff}
+.pp-step textarea{min-height:74px;resize:vertical}
+.pp-seg{display:flex;flex-wrap:wrap;gap:8px}
+.pp-seg label{margin:0;cursor:pointer}
+.pp-seg input{position:absolute;opacity:0;width:1px;height:1px}
+.pp-seg span{display:inline-block;border:2px solid var(--line);border-radius:10px;padding:9px 14px;font:600 .95rem var(--fb);color:var(--ink);background:#fff}
+.pp-seg input:checked+span{border-color:var(--flame-d);background:#fff3ec;color:var(--flame-d)}
+.pp-seg input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.pp-flag{display:none;background:#fff8e0;border:1px solid #f0d27a;border-radius:10px;padding:12px 14px;font-size:.95rem;color:#5a4300;margin-top:12px}
+.pp-flag.on{display:block}
+.pp-area{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--paper)}
+.pp-area-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.pp-area-h input{flex:1;font-weight:700}
+.pp-x{border:0;background:none;color:var(--grey);font:700 .9rem var(--fb);cursor:pointer;padding:8px;text-decoration:underline}
+.pp-x:hover{color:var(--flame-d)}
+.pp-chk{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:10px}
+.pp-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.pp-add button{border:2px dashed #c9c3b8;background:#fff;border-radius:10px;padding:9px 13px;font:600 .93rem var(--fb);color:var(--ink);cursor:pointer}
+.pp-add button:hover{border-color:var(--flame-d);color:var(--flame-d)}
+.pp-pad-col{position:sticky;top:104px}
+.pp-pad{position:relative;background:#fffbe6;border:1px solid #e6d98a;border-radius:6px 6px 12px 12px;box-shadow:0 18px 40px rgba(20,22,29,.14);padding:54px 26px 26px 58px;
+ background-image:linear-gradient(90deg,transparent 43px,#f3a7a0 43px,#f3a7a0 45px,transparent 45px),repeating-linear-gradient(#fffbe6 0 29px,#cfe0f2 29px 30px);background-position:0 0,0 54px;min-height:420px}
+.pp-pad::before{content:"";position:absolute;left:0;right:0;top:0;height:38px;background:var(--ink);border-radius:6px 6px 0 0}
+.pp-pad::after{content:"PROJECT NOTEPAD";position:absolute;left:58px;top:11px;font:800 .78rem var(--fd);letter-spacing:.2em;color:var(--sun)}
+.pp-pad pre{font:500 .95rem/30px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1c2533;white-space:pre-wrap;word-break:break-word;margin:0}
+.pp-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.pp-acts button,.pp-acts a{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:13px 10px;font:700 .98rem var(--fb);cursor:pointer;text-decoration:none;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.pp-acts .go{grid-column:1/-1;background:var(--flame-d);border-color:var(--flame-d);color:#fff}
+.pp-acts button:hover,.pp-acts a:hover{transform:translateY(-1px)}
+.pp-save{font-size:.87rem;color:var(--grey);margin-top:10px}
+.pp-reset{border:0;background:none;color:var(--grey);text-decoration:underline;font:600 .87rem var(--fb);cursor:pointer;padding:6px 0}
+.pp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.pp-cards>div{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px}
+.pp-cards h3{margin-bottom:8px}
+.pp-attached{display:none;background:#e9f8f2;border:1px solid #9bd9c3;color:#0c5c45;border-radius:10px;padding:10px 12px;font:600 .93rem var(--fb);margin-bottom:12px}
+.pp-attached.on{display:block}
+@media(max-width:980px){.pp-wrap{grid-template-columns:1fr}.pp-pad-col{position:static}}
+@media(max-width:520px){.pp-pad{padding:52px 14px 20px 40px;background-image:linear-gradient(90deg,transparent 27px,#f3a7a0 27px,#f3a7a0 29px,transparent 29px),repeating-linear-gradient(#fffbe6 0 29px,#cfe0f2 29px 30px)}.pp-pad::after{left:40px}.pp-pad pre{font-size:.88rem}.pp-step{padding:18px 15px 14px}}
+@media print{body *{visibility:hidden}.pp-pad,.pp-pad *{visibility:visible}.pp-pad{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0;background:#fff;padding:40px 20px 20px}.pp-pad::before{background:none}.pp-pad::after{color:#000;left:20px}.pp-pad pre{font-size:11pt;line-height:1.5}.dock,.rg-launch{display:none!important}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["HousePainter","LocalBusiness"],"@id":"https://painterhotline.com/#biz","name":"Painter Hotline","url":"https://painterhotline.com/","telephone":"+17202085645","email":"quote@painterhotline.com","logo":"https://painterhotline.com/images/painter-hotline-mark.png","image":"https://painterhotline.com/images/ph-crew-exterior-work.jpg","description":"Painter Hotline is a Colorado painting company organized into specialist crews: interior, exterior, kitchen cabinet refinishing, commercial, deck and fence staining, and specialty coatings. Fully insured with a written 5-year workmanship warranty and free virtual estimates returned within 24 hours.","address":{"@type":"PostalAddress","addressLocality":"Denver","addressRegion":"CO","addressCountry":"US"},"areaServed":[{"@type":"State","name":"Colorado"},{"@type":"City","name":"Denver, CO"},{"@type":"City","name":"Aurora, CO"},{"@type":"City","name":"Littleton, CO"},{"@type":"City","name":"Centennial, CO"},{"@type":"City","name":"Highlands Ranch, CO"},{"@type":"City","name":"Parker, CO"},{"@type":"City","name":"Castle Rock, CO"},{"@type":"City","name":"Thornton, CO"},{"@type":"City","name":"Westminster, CO"},{"@type":"City","name":"Longmont, CO"},{"@type":"City","name":"Breckenridge, CO"},{"@type":"City","name":"Fort Morgan, CO"}],"priceRange":"$$","paymentAccepted":"Cash, Check, Credit Card","currenciesAccepted":"USD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"19:00"}],"knowsAbout":["Specialist painting crews","Repairing failed paint jobs","Cabinet spray finishing","Elastomeric and specialty coatings","Lead-safe work practices","High-altitude coating failure","Commercial phased painting","HOA color approval","Virtual painting estimates"],"makesOffer":[{"@type":"Offer","name":"$1,000 off interior painting","description":"$1,000 off interior painting. Exceptions apply.","url":"https://painterhotline.com/offers/"},{"@type":"Offer","name":"$1,000 off exterior painting","description":"$1,000 off exterior painting. Exceptions apply.","url":"https://painterhotline.com/offers/"}],"sameAs":["https://denverpaintcontractors.com","https://bouldercopainters.com","https://paintingbrighton.com"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+17202085645","email":"quote@painterhotline.com","areaServed":"US-CO","availableLanguage":"English"}},{"@type":"WebSite","@id":"https://painterhotline.com/#site","url":"https://painterhotline.com/","name":"Painter Hotline","publisher":{"@id":"https://painterhotline.com/#biz"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://painterhotline.com/project-planner/#page","url":"https://painterhotline.com/project-planner/","name":"Paint Project Planner","description":"Free paint project planner. List rooms, surfaces, repairs, colors and timing on one notepad, then print it or send it so every quote prices the same job.","isPartOf":{"@id":"https://painterhotline.com/#site"},"about":{"@id":"https://painterhotline.com/#biz"},"datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en-US","breadcrumb":{"@id":"https://painterhotline.com/project-planner/#bc"}},{"@type":"WebApplication","@id":"https://painterhotline.com/project-planner/#app","name":"Paint Project Planner","url":"https://painterhotline.com/project-planner/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A notepad-style planner that turns rooms, surfaces, repairs, colors and timing into a written painting scope you can print, copy or send with an estimate request.","provider":{"@id":"https://painterhotline.com/#biz"}},{"@type":"BreadcrumbList","@id":"https://painterhotline.com/project-planner/#bc","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://painterhotline.com/"},{"@type":"ListItem","position":2,"name":"Paint project planner","item":"https://painterhotline.com/project-planner/"}]},{"@type":"FAQPage","@id":"https://painterhotline.com/project-planner/#faq","mainEntity":[{"@type":"Question","name":"What is a paint project planner?","acceptedAnswer":{"@type":"Answer","text":"It is a one-page notepad where you write down exactly what you want painted: each room or side of the house, the surfaces in it, the repairs, the color change, the sheen and your timing. That page becomes the written scope a painter prices, so every quote you collect covers the same work."}},{"@type":"Question","name":"Does the planner upload my information?","acceptedAnswer":{"@type":"Answer","text":"No. Everything you type stays in your own browser on your own device. Nothing reaches Painter Hotline unless you press the send button on the estimate form and choose to attach your plan."}},{"@type":"Question","name":"Do I have to hire Painter Hotline to use it?","acceptedAnswer":{"@type":"Answer","text":"No. Print the plan or copy it and hand it to any painter you like. A written scope protects you no matter who does the work, because it shows what was asked for and what was priced."}},{"@type":"Question","name":"What should a painting scope include?","acceptedAnswer":{"@type":"Answer","text":"List every area, which surfaces get paint (walls, ceilings, trim, doors, closets), how many coats, the repairs you expect, the product line and sheen, who moves furniture, how surfaces are protected, the start window and how payment is scheduled. The planner walks through each of those."}},{"@type":"Question","name":"Why does the year my home was built matter?","acceptedAnswer":{"@type":"Answer","text":"Homes built before 1978 can have lead-based paint under newer coats. Paid work that disturbs it falls under the EPA Renovation, Repair and Painting rule, which changes how the preparation is done. The planner flags it so you can ask about it."}},{"@type":"Question","name":"Can I plan an exterior project with it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose exterior and the area list switches to sides of the house, trim, doors, garage doors, decks and fences, with notes for siding type and peeling or bare wood."}}]}]}</script><noscript><style>.rise,.wipe{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript><style id="brand-2026">
+.brand-logo{display:block;width:280px!important;max-width:none!important;height:auto!important;transition:width .25s ease}
+header.is-scrolled .brand-logo{width:180px!important}
+.brand-band{background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
+.brand-band .bb-in{max-width:1240px;margin:0 auto;padding:26px 24px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.brand-band .bb-logo{display:block;width:280px!important;max-width:100%!important;height:auto!important}
+.brand-band p{margin:0;max-width:46ch;font-size:1rem;line-height:1.5}
+.brand-band .bb-tel{font-weight:800;font-size:1.35rem;text-decoration:none;white-space:nowrap}
+.foot-brand-logo{display:block;width:280px!important;max-width:100%!important;height:auto!important;margin:0 0 14px}
+@media (max-width:760px){.brand-logo{width:200px!important}header.is-scrolled .brand-logo{width:150px!important}.brand-band .bb-in{padding:22px 18px;gap:14px}}
+@media (prefers-reduced-motion:reduce){.brand-logo{transition:none}}
+@media (max-width:760px){.brand-logo{width:112px!important}header.is-scrolled .brand-logo{width:84px!important}}
+</style><style id="est-choice-css">.card-f .est-choice legend{color:#14161d}.card-f .est-choice .ec-hint{color:#4a5161;opacity:1}
+.est-choice{border:0;margin:6px 0 14px;padding:0;grid-column:1/-1;min-width:0}
+.est-choice legend{font-weight:700;margin-bottom:8px;padding:0;font-size:.98rem}
+.est-choice .ec-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.est-choice label{position:relative;display:block;margin:0;cursor:pointer}
+.est-choice input{position:absolute;opacity:0;width:1px;height:1px}
+.est-choice span{display:block;height:100%;border:2px solid rgba(0,0,0,.18);border-radius:10px;padding:10px 10px 9px;background:#fff;color:#1b1f27;line-height:1.25;transition:border-color .15s,box-shadow .15s}
+.est-choice b{display:block;font-size:.95rem}
+.est-choice small{display:block;font-size:.8rem;opacity:.8;margin-top:2px}
+.est-choice input:checked+span{border-color:currentColor;box-shadow:0 0 0 3px rgba(0,0,0,.08);background:#fffdf6}
+.est-choice input:focus-visible+span{outline:3px solid #2563eb;outline-offset:2px}
+.est-choice .ec-hint{margin:8px 0 0;font-size:.86rem;line-height:1.4;opacity:.9}
+@media (max-width:520px){.est-choice .ec-opts{grid-template-columns:1fr}}
+</style><style id="credit-css">.hw{margin:8px 0 0;font-size:.95rem;color:#c9cfdb}.hw a{color:#fff}@media (prefers-reduced-motion:reduce){.heart{animation:none}}.credit{font-size:.78rem;letter-spacing:.01em;color:#c9d0db}.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><style id="how-much-paint-do-i-need-css">#calc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}#calc label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px;color:var(--ink)}#calc input,#calc select{width:100%;padding:10px 11px;border:1px solid #c9ced8;border-radius:8px;font:inherit;background:#fff}#calc .out{border-top:1px dashed var(--line);padding-top:14px;margin-top:6px}#calc .big{font:800 2rem var(--fd);color:var(--ink);line-height:1.1}#calc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}#calc .grid div{background:var(--chalk);border-radius:10px;padding:10px 12px}#calc .grid b{display:block;font:800 1.25rem var(--fd);color:var(--ink)}#calc .grid span{font-size:.85rem;color:var(--slate)}</style><!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S47CNPYMEL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S47CNPYMEL');</script>
+<script>(function(){function s(n,p){try{gtag('event',n,p)}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)s('phone_click',{phone_number:a.getAttribute('href').slice(4),link_text:(a.textContent||'').trim().slice(0,60)})},true);document.addEventListener('submit',function(e){var f=e.target;if(!f||f.getAttribute('role')==='search'||/search/i.test(f.id+' '+f.className+' '+(f.action||'')))return;var id=f.id||f.getAttribute('name')||f.className||'form';if(/estimat|calc/i.test(id+' '+(f.action||'')))s('estimator_use',{form_id:id});s('generate_lead',{form_id:id})},true);window.etAB=function(n,v){var k='etab_'+n,x;try{x=localStorage.getItem(k)}catch(e){}if(!x||v.indexOf(x)<0){x=v[Math.floor(Math.random()*v.length)];try{localStorage.setItem(k,x)}catch(e){}}s('ab_view',{experiment:n,variant:x});try{gtag('set','user_properties',{['ab_'+n]:x})}catch(e){}document.documentElement.setAttribute('data-ab-'+n,x);return x}})();</script>
+</head><body data-h1="Y2xpZW50cy5leWV0b2FkLmNvbS9sZWFkL3NlbmQucGhwIw==" data-h2="" data-u1="aW4=" data-u2="Zm8=" data-d1="ZXlldG9hZA==" data-d2="LmNvbQ=="><a class="skip" href="#main">Skip to content</a><div class="bar"><div class="w"><span>Colorado painting company &middot; specialist crews for every kind of work</span><span data-offer><b>$1,000 off interior painting, or $1,000 off exterior painting.</b> Exceptions apply. <a href="/offers/" style="color:#ffc244">See the current offer</a></span></div></div><header class="hd"><div class="hd-in"><a class="logo" href="/" aria-label="Painter Hotline, home"><img class="brand-logo" src="/images/brand/painter-hotline-logo.webp" alt="Painter Hotline, Colorado painting company" width="560" height="522" fetchpriority="high" decoding="async"></a><nav class="nv" aria-label="Main"><div class="mg"><button type="button" aria-expanded="false">Our crews</button><div class="mg-p"><a href="/interior-painting/">Interior crew</a><a href="/interior-trim-and-door-painting/">Trim &amp; doors</a><a href="/winter-interior-painting/">Winter interior painting</a><a href="/exterior-painting/">Exterior crew</a><a href="/cabinet-painting/">Cabinet crew</a><a href="/commercial-painting/">Commercial crew</a><a href="/deck-and-fence-staining/">Deck &amp; fence crew</a><a href="/specialty-coatings/">Specialty coatings crew</a><a href="/residential-painting/">Whole-home repaints</a></div></div><div class="mg"><button type="button" aria-expanded="false">Start here</button><div class="mg-p"><a href="/virtual-estimate/">Virtual estimate<span class="hint">Photos in, written number back in 24 hours</span></a><a href="/walkthrough/">Two-minute walkthrough<span class="hint">See if we are the right company for your project</span></a><a href="/project-planner/">Project planner<span class="hint">Write your scope on one notepad, then print or send it</span></a><a href="/what-it-costs/">What it costs<span class="hint">Published 2026 ranges and what moves them</span></a><a href="/interior-painting-cost/">Interior cost calculator<span class="hint">A room-by-room range from published Denver rates</span></a><a href="/colors/">Color picker<span class="hint">Palettes by room, undertones and light</span></a><a href="/how-much-paint-do-i-need/">Paint calculator<span class="hint">Gallons for walls, ceilings and trim</span></a><a href="/how-much-exterior-paint-do-i-need/">Exterior paint calculator<span class="hint">Gallons for siding, stucco and trim</span></a><a href="/how-long-does-it-take-to-paint-a-house/">How long painting takes<span class="hint">Days on site, dry times and weather</span></a></div></div><div class="mg"><button type="button" aria-expanded="false">More</button><div class="mg-p"><a href="/painters-near-me/">Where we work</a><a href="/lead-safe-painting/">Older homes and lead paint</a><a href="/fix-a-bad-paint-job/">Fix a bad paint job</a><a href="/our-warranty/">The warranty</a><a href="/questions/">Questions</a><a href="/guides/">Painting guides</a><a href="/about/">Who we are</a></div></div><a href="/contact/">Contact</a></nav><a class="callbtn" href="tel:+17202085645">720-208-5645</a><button class="bg" id="bg" aria-label="Menu" aria-expanded="false" aria-controls="dr"><i></i><i></i><i></i></button></div><div class="dr" id="dr"><a href="/">Home</a><a class="s" href="/interior-painting/">Interior crew</a><a class="s" href="/interior-trim-and-door-painting/">Trim &amp; doors</a><a class="s" href="/winter-interior-painting/">Winter interior painting</a><a class="s" href="/exterior-painting/">Exterior crew</a><a class="s" href="/cabinet-painting/">Cabinet crew</a><a class="s" href="/commercial-painting/">Commercial crew</a><a class="s" href="/deck-and-fence-staining/">Deck &amp; fence crew</a><a class="s" href="/specialty-coatings/">Specialty coatings crew</a><a class="s" href="/residential-painting/">Whole-home repaints</a><a class="s" href="/virtual-estimate/">Virtual estimate</a><a class="s" href="/walkthrough/">Two-minute walkthrough</a><a class="s" href="/project-planner/">Project planner</a><a class="s" href="/what-it-costs/">What it costs</a><a class="s" href="/interior-painting-cost/">Interior cost calculator</a><a class="s" href="/colors/">Color picker</a><a class="s" href="/how-much-paint-do-i-need/">Paint calculator</a><a class="s" href="/how-much-exterior-paint-do-i-need/">Exterior paint calculator</a><a class="s" href="/how-long-does-it-take-to-paint-a-house/">How long painting takes</a><a class="s" href="/painters-near-me/">Where we work</a><a class="s" href="/lead-safe-painting/">Older homes and lead paint</a><a class="s" href="/fix-a-bad-paint-job/">Fix a bad paint job</a><a class="s" href="/our-warranty/">The warranty</a><a class="s" href="/questions/">Questions</a><a class="s" href="/guides/">Painting guides</a><a class="s" href="/about/">Who we are</a><a href="/contact/">Contact</a><a href="tel:+17202085645">Call 720-208-5645</a></div></header><main id="main">
+<div class="w"><nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Paint project planner</nav></div><section class="hero hero-simple"><div class="hero-in"><div><span class="eyebrow">Free project planner</span><h1>Plan your paint job <span class="stroke">on one page</span>.</h1><p class="sub">Write down what you want painted before anyone quotes it. Then every number you get is for the same job.</p><div class="acts"><a class="b b-f" href="#planner">Start my plan</a><a class="b b-w" href="tel:+17202085645">Call 720-208-5645</a></div><p class="fine" style="color:#aeb6c6">By Painter Hotline &middot; Published <time datetime="2026-12-20">December 20, 2026</time></p></div><aside class="snap" aria-labelledby="pq-s"><h2 id="pq-s">The short version</h2><dl><dt>Cost to use</dt><dd class="num">$0</dd><dt>Sign-up or email needed</dt><dd>None</dd><dt>Where your notes are kept</dt><dd>Your browser</dd><dt>What you leave with</dt><dd>A written scope</dd></dl><p>Print it, copy it, or send it with an estimate request.</p></aside></div></section>
+<section class="s"><div class="w"><div class="narrow"><span class="kick">Direct answer</span><div class="ab" id="page-answer"><p>A paint project planner is a written list of every area, surface, repair, color change and date in your project. Fill in the notepad below, and you have a scope that any painter can price line by line. It takes about five minutes, it is free, and nothing leaves your device unless you choose to send it.</p></div></div></div></section>
+<section class="s chalk" id="planner"><div class="w"><span class="kick">The planner</span><h2 style="margin-bottom:10px">Build your project notepad</h2><p style="max-width:70ch">Answer on the left. Your notepad writes itself on the right and saves as you go.</p>
+<div class="pp-wrap" style="margin-top:22px"><div id="pp-form">
+<div class="pp-step"><h3><i>1</i>What are we painting?</h3><div class="pp-seg" role="radiogroup" aria-label="Project type">
+<label><input type="radio" name="pp-type" value="Interior" checked><span>Interior</span></label><label><input type="radio" name="pp-type" value="Exterior"><span>Exterior</span></label><label><input type="radio" name="pp-type" value="Kitchen cabinets"><span>Cabinets</span></label><label><input type="radio" name="pp-type" value="Interior and exterior"><span>Inside and out</span></label></div>
+<div class="pp-row" style="margin-top:14px;margin-bottom:0"><div><label for="pp-year">Year built</label><input type="text" id="pp-year" inputmode="numeric" maxlength="4" placeholder="Example: 1986"></div><div><label for="pp-city">City or ZIP</label><input type="text" id="pp-city" autocomplete="address-level2" placeholder="Example: Littleton"></div><div><label for="pp-when">Timing</label><select id="pp-when"><option>As soon as possible</option><option>Within a month</option><option>This winter</option><option>Next spring</option><option>Flexible</option><option>Before a set date (see notes)</option></select></div></div>
+<div class="pp-flag" id="pp-lead"><strong style="color:#5a4300">Built before 1978.</strong> Older coats may contain lead. Paid work that disturbs them is covered by the EPA Renovation, Repair and Painting rule, so ask every painter how they handle it. <a href="/lead-safe-painting/">How lead-safe painting works</a></div></div>
+<div class="pp-step"><h3><i>2</i>Area by area</h3><div id="pp-areas"></div><p style="font:600 .85rem var(--fb);color:var(--ink);margin:6px 0 6px">Add an area</p><div class="pp-add" id="pp-add"></div></div>
+<div class="pp-step"><h3><i>3</i>The details painters need</h3>
+<div class="pp-row"><div><label for="pp-occ">Will anyone be living there during the work?</label><select id="pp-occ"><option>Yes, we live here</option><option>No, the home is empty</option><option>Partly (some rooms can be cleared)</option></select></div><div><label for="pp-furn">Furniture</label><select id="pp-furn"><option>Painter moves and covers it</option><option>We will move it first</option><option>Rooms are empty</option></select></div></div>
+<div class="pp-row"><div><label for="pp-paint">Paint preference</label><select id="pp-paint"><option>Painter recommends a product</option><option>Sherwin-Williams</option><option>Benjamin Moore</option><option>Behr</option><option>PPG</option><option>Low-VOC or zero-VOC only</option><option>I have a product in mind (see notes)</option></select></div><div><label for="pp-est">How I want the estimate</label><select id="pp-est"><option>Either is fine</option><option>In person</option><option>From photos</option></select></div></div>
+<label for="pp-notes">Anything else</label><textarea id="pp-notes" placeholder="HOA approval needed, pets, a deadline, stains that keep coming back, a color you already love."></textarea></div>
+<button type="button" class="pp-reset" id="pp-reset">Clear the notepad and start over</button>
+</div>
+<div class="pp-pad-col"><div class="pp-pad" id="pp-pad" aria-live="polite" aria-label="Your project notepad"><pre id="pp-out"></pre></div>
+<div class="pp-acts"><a class="go" href="#start" id="pp-send">Send this plan for a free estimate</a><button type="button" id="pp-print">Print</button><button type="button" id="pp-copy">Copy text</button></div>
+<p class="pp-save" id="pp-save">Saved on this device only. Nothing is uploaded.</p></div></div></div></section>
+<section class="s"><div class="w"><div class="narrow copy"><span class="kick">Why write it down</span><h2>Three quotes mean nothing if they price three different jobs</h2><p>One painter prices walls only. The next includes ceilings and trim. A third assumes one coat. The totals look far apart, and the cheapest one wins for the wrong reason. A written scope closes that gap. Hand every painter the same page, and the numbers can be compared.</p><p>It protects you after the job starts too. If the plan says two coats on the trim and patching the stairwell crack, that is what was priced, in writing.</p>
+<div class="pp-cards"><div><h3>Coats and coverage</h3><p>Ask each painter to state the number of coats per surface. A color change, new drywall or a jump in sheen usually needs more than a same-color refresh.</p></div><div><h3>Preparation</h3><p>Most of a lasting paint job happens before the finish coat: washing, scraping, patching, sanding, caulking and priming. Ask for the prep steps in writing.</p></div><div><h3>Product by name</h3><p>&ldquo;Premium paint&rdquo; is not a product. Ask for the brand, the line and the sheen on every surface so you can check the label yourself.</p></div><div><h3>Protection and cleanup</h3><p>Who moves furniture, how floors and fixtures are covered, and what the home looks like at the end of each day.</p></div><div><h3>Schedule and payment</h3><p>A start window, the number of working days, and when payments are due. Be careful with large deposits before work begins.</p></div><div><h3>Warranty</h3><p>Ask for the length and what it covers, on paper. Ours is a <a href="/our-warranty/">written 5-year workmanship warranty</a>.</p></div></div></div></div></section>
+<section class="s chalk"><div class="w"><div class="narrow copy"><span class="kick">Keep going</span><h2>Tools that pair with your plan</h2><p>Once the scope is written, these answer the next questions.</p><ul style="margin:0 0 0 20px;line-height:2"><li><a href="/interior-painting-cost/">Interior painting cost calculator</a>: a room-by-room range.</li><li><a href="/how-much-paint-do-i-need/">Paint calculator</a>: gallons for walls, ceilings and trim.</li><li><a href="/how-much-exterior-paint-do-i-need/">Exterior paint calculator</a>: siding, stucco and trim.</li><li><a href="/colors/">Color picker</a>: palettes by room and by light.</li><li><a href="/how-long-does-it-take-to-paint-a-house/">How long painting takes</a>: days on site and dry times.</li><li><a href="/virtual-estimate/">Virtual estimate</a>: photos in, a written number back.</li></ul></div></div></section>
+<section class="s"><div class="w"><div class="narrow copy"><span class="kick">Questions</span><h2>Project planner questions</h2><details><summary>What is a paint project planner?</summary><div class="a"><p>It is a one-page notepad where you write down exactly what you want painted: each room or side of the house, the surfaces in it, the repairs, the color change, the sheen and your timing. That page becomes the written scope a painter prices, so every quote you collect covers the same work.</p></div></details><details><summary>Does the planner upload my information?</summary><div class="a"><p>No. Everything you type stays in your own browser on your own device. Nothing reaches Painter Hotline unless you press the send button on the estimate form and choose to attach your plan.</p></div></details><details><summary>Do I have to hire Painter Hotline to use it?</summary><div class="a"><p>No. Print the plan or copy it and hand it to any painter you like. A written scope protects you no matter who does the work, because it shows what was asked for and what was priced.</p></div></details><details><summary>What should a painting scope include?</summary><div class="a"><p>List every area, which surfaces get paint (walls, ceilings, trim, doors, closets), how many coats, the repairs you expect, the product line and sheen, who moves furniture, how surfaces are protected, the start window and how payment is scheduled. The planner walks through each of those.</p></div></details><details><summary>Why does the year my home was built matter?</summary><div class="a"><p>Homes built before 1978 can have lead-based paint under newer coats. Paid work that disturbs it falls under the EPA Renovation, Repair and Painting rule, which changes how the preparation is done. The planner flags it so you can ask about it.</p></div></details><details><summary>Can I plan an exterior project with it?</summary><div class="a"><p>Yes. Choose exterior and the area list switches to sides of the house, trim, doors, garage doors, decks and fences, with notes for siding type and peeling or bare wood.</p></div></details></div></div></section>
+<section class="ask" id="start" aria-labelledby="lsh"><div class="w"><div class="ask-g"><div><span class="kick">No cost, no pressure</span><h2 id="lsh">Send your plan for a written estimate</h2><p class="lede">Attach the plan you just wrote and we will price that exact scope, from photos or in person. Both are free, and the plan is yours to keep either way.</p><div class="chips"><span>No charge</span><span>In writing</span><span>Insured crews</span><span>5-year warranty</span></div><p class="fine">Prefer to talk it through? <a href="tel:+17202085645" style="color:#fff">720-208-5645</a></p></div><form class="card-f" data-lead data-subject="ESTIMATE: project planner (Painter Hotline)" novalidate><input type="hidden" name="source_page" value="painterhotline.com /project-planner/"><div class="pot" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div><div class="pp-attached" id="pp-att" role="status">Your project plan is attached to this request.</div><input type="hidden" name="project_plan" id="pp-hidden" value=""><div class="rows"><div class="f"><label for="lsn">Name *</label><input id="lsn" name="user_name" autocomplete="name" required></div><div class="f"><label for="lsp">Phone *</label><input id="lsp" name="user_phone" type="tel" inputmode="tel" autocomplete="tel" required></div><div class="f"><label for="lse">Email</label><input id="lse" name="user_email" type="email" autocomplete="email"></div><div class="f"><label for="lsz">City or ZIP</label><input id="lsz" name="user_area" autocomplete="address-level2"></div><div class="f"><label for="lss">Which crew</label><select id="lss" name="project_type"><option>Interior</option><option>Exterior</option><option>Kitchen cabinets</option><option>Commercial</option><option>Deck or fence</option><option>Specialty coating</option><option>Fixing another painter's work</option><option>Not sure yet</option></select></div><div class="f"><label for="lst">Timing</label><select id="lst" name="timeline"><option>As soon as possible</option><option>Within a month</option><option>This season</option><option>Next spring</option><option>Just pricing it</option></select></div><div class="f full"><label for="lsy">Year built</label><input id="lsy" name="year_built" inputmode="numeric" maxlength="4" placeholder="Pre-1978 changes the preparation"></div><fieldset class="est-choice"><legend>How would you like your free estimate?</legend><div class="ec-opts"><label><input type="radio" name="estimate_type" value="In-person walkthrough" id="ec67a"><span><b>In person</b><small>We walk it with you</small></span></label><label><input type="radio" name="estimate_type" value="Photo or video estimate" id="ec67b"><span><b>From photos</b><small>Skip the visit</small></span></label><label><input type="radio" name="estimate_type" value="You recommend" id="ec67c" checked><span><b>You recommend</b><small>We suggest the best fit</small></span></label></div><p class="ec-hint">Both are free and the choice is yours. Older homes, rot and color matching often go better in person; straightforward rooms are usually quicker from photos.</p></fieldset><div class="f full"><label for="lsf">Photos (up to 4)</label><input id="lsf" name="photos" type="file" accept="image/*" multiple></div><div class="f full"><label for="lsm">Anything we should know</label><textarea id="lsm" name="user_message" placeholder="Rooms or sides of the house, what is bothering you, colors you are considering, anything peeling or cracking."></textarea></div></div><button type="submit" class="b b-f" style="width:100%;margin-top:16px">Send it over</button><p class="fine" style="color:var(--slate)">Used only to prepare your estimate. Need it faster? Call 720-208-5645.</p><div class="note" role="status" aria-live="polite"></div></form></div></div></section></main><footer class="ft"><div class="brand-band"><div class="bb-in"><img class="bb-logo" src="/images/brand/painter-hotline-logo.webp" alt="Painter Hotline, Colorado painting company" width="560" height="522" loading="lazy" decoding="async"><p style="color:#14161d">Specialist painting crews across Denver and the Colorado Front Range.</p><a class="bb-tel" href="tel:+17202085645" style="color:#c33a09">720-208-5645</a></div></div><div class="w"><div class="fg"><div><p style="max-width:42ch">A painting company with specialist crews: interior, exterior, cabinets, commercial, decks and specialty coatings. People first, then profits. We answer the phone and we stand behind the work.</p><p style="margin-top:14px"><a href="tel:+17202085645" style="font:800 1.3rem var(--fd);color:#fff">720-208-5645</a></p></div><div><h3>Our crews</h3><ul><li><a href="/interior-painting/">Interior crew</a></li><li><a href="/interior-trim-and-door-painting/">Trim &amp; doors</a></li><li><a href="/winter-interior-painting/">Winter interior painting</a></li><li><a href="/exterior-painting/">Exterior crew</a></li><li><a href="/cabinet-painting/">Cabinet crew</a></li><li><a href="/commercial-painting/">Commercial crew</a></li><li><a href="/deck-and-fence-staining/">Deck &amp; fence crew</a></li><li><a href="/specialty-coatings/">Specialty coatings crew</a></li><li><a href="/residential-painting/">Whole-home repaints</a></li></ul></div><div><h3>Start here</h3><ul><li><a href="/virtual-estimate/">Virtual estimate</a></li><li><a href="/offers/">Current offer</a></li><li><a href="/walkthrough/">Two-minute walkthrough</a></li><li><a href="/project-planner/">Project planner</a></li><li><a href="/what-it-costs/">What it costs</a></li><li><a href="/interior-painting-cost/">Interior cost calculator</a></li><li><a href="/colors/">Color picker</a></li><li><a href="/how-much-paint-do-i-need/">Paint calculator</a></li><li><a href="/how-much-exterior-paint-do-i-need/">Exterior paint calculator</a></li><li><a href="/how-long-does-it-take-to-paint-a-house/">How long painting takes</a></li><li><a href="/contact/">Contact</a></li></ul></div><div><h3>More</h3><ul><li><a href="/painters-near-me/">Where we work</a></li><li><a href="/lead-safe-painting/">Older homes and lead paint</a></li><li><a href="/fix-a-bad-paint-job/">Fix a bad paint job</a></li><li><a href="/our-warranty/">The warranty</a></li><li><a href="/questions/">Questions</a></li><li><a href="/guides/">Painting guides</a></li><li><a href="/about/">Who we are</a></li><li><a href="/terms/">Terms</a></li></ul></div></div><div class="fe"><div>&copy; <span class="yr">2026</span> Painter Hotline. Search Converts LLC. Fully insured. Serving Colorado's Front Range.</div><div>5-year written workmanship warranty</div></div><div class="heart-row"><span class="credit">Site designed &amp; maintained by <a href="https://eyetoad.com/" rel="nofollow noopener">Eye To Ad Media</a></span><p class="hw"><span class="heart" aria-hidden="true">&#10084;</span> <a href="https://eyetoad.com/" rel="nofollow noopener">Need a website?</a></p></div></div></footer><div class="dock"><a href="tel:+17202085645">Call now</a><a class="hot" href="/virtual-estimate/">Virtual estimate</a></div><script>(function(){
+ var bg=document.getElementById('bg'),dr=document.getElementById('dr');
+ if(bg)bg.addEventListener('click',function(){dr.classList.toggle('on');bg.setAttribute('aria-expanded',dr.classList.contains('on'));});
+ function shut(){document.querySelectorAll('.mg').forEach(function(x){x.removeAttribute('data-o');x.querySelector('button').setAttribute('aria-expanded','false');});}
+ document.querySelectorAll('.mg').forEach(function(m){
+  var b=m.querySelector('button');
+  b.addEventListener('click',function(e){e.stopPropagation();var o=m.hasAttribute('data-o');shut();
+   if(!o){m.setAttribute('data-o','');b.setAttribute('aria-expanded','true');}});
+ });
+ document.addEventListener('click',shut);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});
+ var y=document.querySelector('.yr'); if(y)y.textContent=new Date().getFullYear();
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}})},{rootMargin:'0px 0px -7% 0px',threshold:.06});
+  document.querySelectorAll('.rise,.wipe').forEach(function(el){io.observe(el)});
+ } else { document.querySelectorAll('.rise,.wipe').forEach(function(el){el.classList.add('on')}); }
+ document.querySelectorAll('.eml').forEach(function(a){try{var u=atob(a.dataset.u),d=atob(a.dataset.d);a.href='mailto:'+u+'@'+d;a.textContent=u+'@'+d;}catch(e){}});
+ var t0=Date.now(),hit=false;
+ ['keydown','pointerdown','touchstart'].forEach(function(e){document.addEventListener(e,function(){hit=true;},{once:true,passive:true});});
+ function shrink(file){
+  return new Promise(function(res){
+   if(!/^image\/(jpeg|png|webp)$/.test(file.type)){res(file.size<3e6?file:null);return;}
+   var img=new Image(),u=URL.createObjectURL(file);
+   img.onload=function(){var m=1600,w=img.width,h=img.height,s=Math.min(1,m/Math.max(w,h));
+    var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    c.toBlob(function(bl){res(bl?new File([bl],'photo.jpg',{type:'image/jpeg'}):null);},'image/jpeg',.82);};
+   img.onerror=function(){URL.revokeObjectURL(u);res(null);};img.src=u;});
+ }
+ window.PHL={ready:function(){return Date.now()-t0>=4000&&hit;},
+  photos:function(input){var fm=input&&input.form,mx=(fm&&+fm.getAttribute('data-max'))||4;var f=Array.prototype.slice.call((input&&input.files)||[],0,mx);return Promise.all(f.map(shrink)).then(function(a){return a.filter(Boolean);});},
+  post:function(fd,s){var b=document.body;
+   try{var h=atob(b.dataset.h1)+atob(b.dataset.h2),x=atob(b.dataset.u1)+atob(b.dataset.u2)+String.fromCharCode(64)+atob(b.dataset.d1)+atob(b.dataset.d2);
+    fd.append('_subject','New lead, painterhotline.com | '+s);
+    return fetch('https://'+h+'/ajax/'+x,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){return (r.ok&&j.success==='true')||(r.ok&&j.success===true)?'ok':'no';});}).catch(function(){return 'no'});
+   }catch(e){return Promise.resolve('no')}}};
+ PHL.send=function(fd,s){return PHL.ready()?PHL.post(fd,s).then(function(r){return r==='ok'?'ok':'unconfirmed';}):Promise.resolve('fast');};
+ document.querySelectorAll('form[data-lead]').forEach(function(f){
+  var busy=false;
+  f.addEventListener('submit',function(e){
+   e.preventDefault();
+   if(busy)return;
+   var o=f.querySelector('.note'); o.className='note';
+   var pot=f.querySelector('.pot input'); if(pot&&pot.value)return;
+   if(!PHL.ready()){o.className='note no';o.textContent='Give the form a moment, then send again.';return;}
+   var n=f.querySelector('[name="user_name"]'),p=f.querySelector('[name="user_phone"]');
+   if(!n.value.trim()||p.value.replace(/\D/g,'').length<10){o.className='note no';o.textContent='We need your name and a 10-digit phone number.';(n.value.trim()?p:n).focus();return;}
+   var b=f.querySelector('button[type=submit]'),t=b.textContent;b.disabled=true;b.textContent='Sending...';busy=true;
+   var fin=f.querySelector('input[type=file]');
+   PHL.photos(fin).then(function(pics){
+    var fd=new FormData(f); if(fin)fd.delete(fin.name);
+    pics.forEach(function(p,i){fd.append('photo_'+(i+1),p);});
+    return PHL.post(fd,f.getAttribute('data-subject'));
+   }).then(function(s){
+    busy=false;b.disabled=false;b.textContent=t;
+    if(s==='ok'){o.className='note ok';o.textContent='Got it. You will hear from us within one business day.';f.reset();}
+    else{o.className='note no';o.innerHTML='We could not confirm that went through. Please call <a href="tel:+17202085645">720-208-5645</a> so it does not get lost.';}
+   });
+  });
+ });
+})();
+</script><script src="/lead-source.js" defer></script><script src="/ringo.js" defer></script><script id="brand-2026-js">(function(){var h=document.querySelector('header');if(!h)return;var t=0,f=function(){h.classList.toggle('is-scrolled',window.scrollY>90)};addEventListener('scroll',function(){if(!t){t=requestAnimationFrame(function(){t=0;f()})}},{passive:true});f()})();</script><script id="est-choice-js">document.addEventListener('change',function(e){var i=e.target;if(!i||i.name!=='estimate_type')return;var h=i.closest('.est-choice').querySelector('.ec-hint');var m={'In-person walkthrough':'We will call to set a time that works for you. The walkthrough is free and usually takes 20 to 40 minutes.','Photo or video estimate':'Add photos below: each side of the house or each room, plus close-ups of anything peeling, cracked or stained.','You recommend':'Tell us a little about the job and we will suggest the faster option. You can always switch.'};if(h)h.textContent=m[i.value]||''});</script><script id="project-planner-js">(function(){
+var KEY='ph_project_plan_v1',$=function(i){return document.getElementById(i)};
+var PRE={Interior:['Living room','Kitchen','Primary bedroom','Bedroom','Bathroom','Hallway','Stairwell','Basement','Home office','Whole interior'],
+Exterior:['Front of house','Back of house','Left side','Right side','Trim and fascia','Front door','Garage door','Deck','Fence','Whole exterior'],
+'Kitchen cabinets':['Upper cabinets','Lower cabinets','Island','Pantry doors','Bathroom vanity','Built-ins']};
+PRE['Interior and exterior']=PRE.Interior.slice(0,6).concat(['Whole interior','Front of house','Trim and fascia','Deck','Whole exterior']);
+var SURF={Interior:['Walls','Ceiling','Trim and baseboards','Doors','Closet','Built-ins'],Exterior:['Siding','Stucco','Brick','Trim','Soffit and fascia','Doors','Railings'],'Kitchen cabinets':['Doors','Drawer fronts','Frames','Inside of boxes','End panels']};
+SURF['Interior and exterior']=['Walls','Ceiling','Trim','Doors','Siding','Stucco','Soffit and fascia'];
+var st={type:'Interior',year:'',city:'',when:'As soon as possible',occ:'Yes, we live here',furn:'Painter moves and covers it',paint:'Painter recommends a product',est:'Either is fine',notes:'',areas:[]};
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'&&Array.isArray(s.areas)){for(var k in st){if(s[k]!==undefined)st[k]=s[k];}st.areas=s.areas.slice(0,30).map(function(a){return{name:String(a.name||'').slice(0,60),surf:Array.isArray(a.surf)?a.surf.map(String).slice(0,10):[],cond:String(a.cond||'Good shape'),color:String(a.color||'Same color'),sheen:String(a.sheen||'Painter recommends'),note:String(a.note||'').slice(0,300)}});}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var CONDS=['Good shape','A few nail holes or dings','Cracks or patches needed','Peeling, stains or water damage'],COLS=['Same color','New color, similar depth','Dark to light','Light to dark','Not decided'],SHEENS=['Painter recommends','Flat or matte','Eggshell','Satin','Semi-gloss'];
+function opts(list,v){return list.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')}
+function drawAreas(){var box=$('pp-areas'),sf=SURF[st.type]||SURF.Interior;
+ if(!st.areas.length){box.innerHTML='<p style="color:var(--grey);margin-bottom:10px">No areas yet. Tap one below to add it.</p>';}
+ else box.innerHTML=st.areas.map(function(a,i){var all=sf.concat(a.surf.filter(function(x){return sf.indexOf(x)<0}));
+  return '<div class="pp-area" data-i="'+i+'"><div class="pp-area-h"><input type="text" aria-label="Area name" data-k="name" maxlength="60" value="'+esc(a.name)+'"><button type="button" class="pp-x" data-rm aria-label="Remove '+esc(a.name)+'">Remove</button></div>'+
+  '<div class="pp-seg pp-chk">'+all.map(function(s){return '<label><input type="checkbox" data-s="'+esc(s)+'"'+(a.surf.indexOf(s)>=0?' checked':'')+'><span>'+esc(s)+'</span></label>'}).join('')+'</div>'+
+  '<div class="pp-row" style="margin-bottom:8px"><div><label>Condition</label><select data-k="cond">'+opts(CONDS,a.cond)+'</select></div><div><label>Color</label><select data-k="color">'+opts(COLS,a.color)+'</select></div><div><label>Sheen</label><select data-k="sheen">'+opts(SHEENS,a.sheen)+'</select></div></div>'+
+  '<input type="text" aria-label="Notes for this area" data-k="note" maxlength="300" placeholder="Notes: color name, a stain, high ceilings" value="'+esc(a.note)+'"></div>'}).join('');
+ $('pp-add').innerHTML=(PRE[st.type]||PRE.Interior).map(function(n){return '<button type="button" data-add="'+esc(n)+'">+ '+esc(n)+'</button>'}).join('')+'<button type="button" data-add="">+ Something else</button>';}
+function text(){var L=[],y=parseInt(st.year,10);
+ L.push('PAINT PROJECT PLAN');L.push('Date: '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}));
+ L.push('Project: '+st.type);if(st.city)L.push('Location: '+st.city);
+ if(st.year)L.push('Home built: '+st.year+(y&&y<1978?'  (pre-1978: ask about lead-safe practices)':''));
+ L.push('Timing: '+st.when);L.push('');L.push('AREAS');
+ if(!st.areas.length)L.push('  (add your first area on the left)');
+ st.areas.forEach(function(a,i){L.push((i+1)+'. '+(a.name||'Area'));L.push('   Paint: '+(a.surf.length?a.surf.join(', '):'surfaces not chosen yet'));L.push('   Condition: '+a.cond);L.push('   Color: '+a.color+'   Sheen: '+a.sheen);if(a.note)L.push('   Notes: '+a.note);});
+ L.push('');L.push('DETAILS');L.push('Occupied: '+st.occ);L.push('Furniture: '+st.furn);L.push('Paint: '+st.paint);L.push('Estimate: '+st.est);if(st.notes)L.push('Notes: '+st.notes);
+ L.push('');L.push('ASK EVERY PAINTER');['Coats on each surface?','Prep steps, in writing?','Brand, line and sheen by name?','Who covers floors and moves furniture?','Start window and working days?','Payment schedule?','Warranty length, in writing?','Proof of insurance?'].forEach(function(q){L.push('[ ] '+q)});
+ return L.join('\n');}
+function render(){var t=text();$('pp-out').textContent=t;var y=parseInt(st.year,10);$('pp-lead').classList.toggle('on',!!(y&&y>1700&&y<1978));var hid=$('pp-hidden');if(hid)hid.value=st.areas.length?t:'';var at=$('pp-att');if(at)at.classList.toggle('on',!!st.areas.length);save();}
+function bind(id,k){var el=$(id);el.value=st[k];el.addEventListener('input',function(){st[k]=el.value;render();});}
+load();
+document.querySelectorAll('input[name="pp-type"]').forEach(function(r){r.checked=(r.value===st.type);r.addEventListener('change',function(){if(r.checked){st.type=r.value;drawAreas();render();}})});
+bind('pp-year','year');bind('pp-city','city');bind('pp-when','when');bind('pp-occ','occ');bind('pp-furn','furn');bind('pp-paint','paint');bind('pp-est','est');bind('pp-notes','notes');
+$('pp-add').addEventListener('click',function(e){var b=e.target.closest('button[data-add]');if(!b||st.areas.length>=30)return;var n=b.getAttribute('data-add'),sf=SURF[st.type]||SURF.Interior;st.areas.push({name:n||'',surf:n?[sf[0]]:[],cond:CONDS[0],color:COLS[0],sheen:SHEENS[0],note:''});drawAreas();render();var ins=document.querySelectorAll('#pp-areas .pp-area');var last=ins[ins.length-1];if(last&&!n)last.querySelector('input').focus();});
+var box=$('pp-areas');
+box.addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;var i=+b.closest('.pp-area').getAttribute('data-i');st.areas.splice(i,1);drawAreas();render();});
+box.addEventListener('input',function(e){var c=e.target.closest('.pp-area');if(!c)return;var a=st.areas[+c.getAttribute('data-i')],el=e.target;if(!a)return;if(el.hasAttribute('data-k'))a[el.getAttribute('data-k')]=el.value;render();});
+box.addEventListener('change',function(e){var c=e.target.closest('.pp-area');if(!c)return;var a=st.areas[+c.getAttribute('data-i')],el=e.target;if(!a)return;if(el.hasAttribute('data-s')){var s=el.getAttribute('data-s'),ix=a.surf.indexOf(s);if(el.checked&&ix<0)a.surf.push(s);if(!el.checked&&ix>=0)a.surf.splice(ix,1);}else if(el.hasAttribute('data-k'))a[el.getAttribute('data-k')]=el.value;render();});
+$('pp-print').addEventListener('click',function(){window.print();});
+$('pp-copy').addEventListener('click',function(){var b=this,t=text(),done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy text'},1800)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()});}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}});
+$('pp-reset').addEventListener('click',function(){st.areas=[];st.year='';st.city='';st.notes='';try{localStorage.removeItem(KEY);}catch(e){}$('pp-year').value='';$('pp-city').value='';$('pp-notes').value='';drawAreas();render();});
+$('pp-send').addEventListener('click',function(){var c=document.getElementById('lsz');if(c&&!c.value&&st.city)c.value=st.city;var y=document.getElementById('lsy');if(y&&!y.value&&st.year)y.value=st.year;});
+drawAreas();render();
+})();</script></body></html>
