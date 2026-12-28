@@ -153,7 +153,7 @@
     }
     r0 /= c; g0 /= c; b0 /= c;
     var y0 = .299 * r0 + .587 * g0 + .114 * b0, cb0 = b0 - y0, cr0 = r0 - y0;
-    var tC = t * .62 + 2, tY = t * 2.6 + 18, tE = t * 1.05 + 6;
+    var tC = t * 1.0 + 4, tY = t * 4.2 + 30, tE = t * 1.05 + 6;
     var p0 = sy * w + sx; stack[sp++] = p0; seen[p0] = 1;
     while (sp) {
       var p = stack[--sp]; into[p] = 255; count++;
@@ -283,7 +283,7 @@
       pushUndo();
       var got = grow(orig.data, W, H, p[0], p[1], +tol.value, mask);
       render();
-      say(got < W * H * .004 ? "That only caught a small patch. Slide \u201cHow far the paint spreads\u201d to the right and tap again, or use the brush." : got > W * H * .8 ? "That spread past the wall. Tap Undo, slide the spread to the left, and tap again." : "Painted. Tap another wall to add it, or use the eraser to clean up trim.");
+      say(got < W * H * .004 ? "That only caught a small patch. Slide \u201cHow far the paint spreads\u201d to the right and tap again, or use the brush." : got > W * H * .8 ? "That spread past the wall. Tap Undo, slide the spread to the left, and tap again." : "Painted. Tap another wall to add it. If the ceiling or trim picked up color, wipe it off with the eraser.");
     } else {
       pushUndo(); painting = true; lastPt = p; dab(p[0], p[1], mode === "brush" ? 255 : 0); render();
       try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
