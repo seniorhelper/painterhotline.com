@@ -233,17 +233,17 @@
       field("Email", B("customer.email"), c.email, { type: "email", extra: ' autocomplete="email"' }) +
       field("Street address", B("customer.address"), c.address, { type: "text", extra: ' autocomplete="street-address"', cls: "wide" }) +
       field("City", B("customer.city"), c.city, { type: "text" }) + field("ZIP", B("customer.zip"), c.zip, { type: "text", extra: ' inputmode="numeric" maxlength="10"' }) +
-      field("Year built", B("customer.yearBuilt"), c.yearBuilt, { hint: "pre-1978 = lead-safe" }) +
+      field("Year built", B("customer.yearBuilt"), c.yearBuilt, { hint: "pre-1978: EPA lead rule" }) +
       sel("Service area", B("project.zone"), Object.keys(P.zones).map(function (k) { return [k, P.zones[k].label]; }), p.zone) +
       field("Estimator name", B("project.rep"), p.rep, { type: "text" }) + '</div>' +
-      '<div class="incl">' + chk(P.leadSafe.label, B("project.leadSafe"), p.leadSafe) + chk(P.surcharges.rushLabel, B("project.rush"), p.rush) + chk(P.surcharges.afterHoursLabel, B("project.afterHours"), p.afterHours) + '</div><p class="hint" id="lead-hint" hidden></p>' +
+      '<div class="incl">' + chk(P.surcharges.rushLabel, B("project.rush"), p.rush) + chk(P.surcharges.afterHoursLabel, B("project.afterHours"), p.afterHours) + '</div><p class="hint" id="lead-hint" hidden></p>' +
       '<div class="fld wide"><label for="pnotes">Project notes <small>shows on the proposal</small></label><textarea id="pnotes" ' + B("project.notes") + ' rows="3" placeholder="Access, pets, schedule requests, colors chosen">' + esc(p.notes) + '</textarea></div>';
     leadHint();
   }
   function leadHint() {
     var y = parseInt(est.customer.yearBuilt, 10), h = $("#lead-hint");
     if (!h) return;
-    if (y && y < P.rules.leadSafeBeforeYear && !est.project.leadSafe) { h.hidden = false; h.textContent = "Built in " + y + ": EPA RRP rules apply to work that disturbs paint in homes built before 1978. Turn on lead-safe practices unless a test shows no lead."; }
+    if (y && y < P.rules.leadSafeBeforeYear) { h.hidden = false; h.textContent = "Built in " + y + ": paid work that disturbs more than a small area of paint has to be done by an EPA-certified firm. This estimator does not price it."; }
     else h.hidden = true;
   }
 

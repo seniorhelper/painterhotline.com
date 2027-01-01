@@ -262,7 +262,7 @@
 
       /* Lead-safe RRP: per interior work area, plus a share of exterior labor with a minimum. */
       var lead = 0;
-      if (proj.leadSafe) {
+      if (proj.leadSafe && P.leadSafe) {
         var L = P.leadSafe, li = I[L.interiorItem];
         if (interiorAreas > 0) {
           var lu = unit(li, 0, ONE, 0);
@@ -322,7 +322,7 @@
     });
     var uniq = [];
     warn.forEach(function (w) { if (uniq.indexOf(w) < 0) uniq.push(w); });
-    return { tiers: results, promoOn: promoOn, leadOn: !!proj.leadSafe, zone: zone, warnings: uniq, lineCount: base.length, interiorAreas: interiorAreas, hasExterior: hasExterior };
+    return { tiers: results, promoOn: promoOn, leadOn: !!(proj.leadSafe && P.leadSafe), zone: zone, warnings: uniq, lineCount: base.length, interiorAreas: interiorAreas, hasExterior: hasExterior };
   }
 
   /* Plain-English scope line for the proposal. */

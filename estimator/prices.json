@@ -872,17 +872,6 @@
    ],
    "ext": true
   },
-  "lead_safe_area": {
-   "label": "Lead-safe RRP work practices (interior work area)",
-   "unit": "area",
-   "hrs": 3,
-   "price": [
-    380
-   ],
-   "mat": [
-    60
-   ]
-  },
   "painter_hr": {
    "label": "Painter labor, time and materials",
    "unit": "hour",
@@ -1026,12 +1015,6 @@
    "perCrewDay": 175
   }
  },
- "leadSafe": {
-  "label": "Lead-safe work practices (EPA RRP, home built before 1978)",
-  "interiorItem": "lead_safe_area",
-  "exteriorPctLabor": 0.15,
-  "exteriorMin": 750
- },
  "surcharges": {
   "rushPctLabor": 0.15,
   "afterHoursPctLabor": 0.3,
@@ -1098,7 +1081,7 @@
    "Paint and materials are included. Promotional discounts apply to labor only, never to paint or materials.",
    "Light furniture moving is included. Customer clears small items and valuables from work areas and provides access, power and water.",
    "Exterior work is scheduled for weather; dates may shift for rain, snow, or temperatures below the coating maker's minimum.",
-   "Homes built before 1978 are handled with EPA RRP lead-safe work practices when the lead-safe line is included. Popcorn ceilings are removed only after a negative asbestos test.",
+   "In a home built before 1978, paid work that disturbs more than a small area of paint has to be done by an EPA-certified firm. Popcorn ceilings are removed only after a negative asbestos test.",
    "Payments follow the schedule shown. The balance is due at the final walkthrough once the punch list is complete."
   ]
  }
